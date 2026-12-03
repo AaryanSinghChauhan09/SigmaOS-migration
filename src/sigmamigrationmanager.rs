@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS - Migration Manager
-// Migration management inspired by Omarchy migrations and Linux database migrations
+// Migration management SigmaOS-native component
 
 extern crate alloc;
 
