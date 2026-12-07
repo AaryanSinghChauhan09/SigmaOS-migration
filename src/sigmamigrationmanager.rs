@@ -4,24 +4,32 @@
 
 extern crate alloc;
 
-use alloc::string::{String, ToString};
+use alloc::string::String;
 use alloc::vec::Vec;
 
 /// Migration status
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MigrationStatus {
+    /// Registered but not yet applied.
     Pending,
+    /// Successfully applied.
     Applied,
+    /// Application failed.
     Failed,
+    /// Applied then reverted.
     RolledBack,
 }
 
 /// Migration
 #[derive(Debug, Clone)]
 pub struct Migration {
+    /// Unique migration identifier.
     pub id: String,
+    /// Human-readable migration name.
     pub name: String,
+    /// Schema version this migration produces.
     pub version: String,
+    /// Current application status.
     pub status: MigrationStatus,
 }
 
@@ -31,24 +39,29 @@ pub struct SigmaMigrationManager {
 }
 
 impl SigmaMigrationManager {
+    /// Create an empty migration manager.
     pub fn new() -> Self {
         Self {
             migrations: Vec::new(),
         }
     }
 
+    /// Register a migration.
     pub fn add_migration(&mut self, migration: Migration) {
         self.migrations.push(migration);
     }
 
+    /// Return all registered migrations.
     pub fn get_migrations(&self) -> &[Migration] {
         &self.migrations
     }
 
+    /// Look up a migration by ID.
     pub fn get_migration(&self, id: &str) -> Option<&Migration> {
         self.migrations.iter().find(|m| m.id == id)
     }
 
+    /// Mark the migration `id` as applied.
     pub fn apply_migration(&mut self, id: String) -> Result<(), String> {
         if let Some(migration) = self.migrations.iter_mut().find(|m| m.id == id) {
             migration.status = MigrationStatus::Applied;
@@ -58,6 +71,7 @@ impl SigmaMigrationManager {
         }
     }
 
+    /// Mark the migration `id` as rolled back.
     pub fn rollback_migration(&mut self, id: String) -> Result<(), String> {
         if let Some(migration) = self.migrations.iter_mut().find(|m| m.id == id) {
             migration.status = MigrationStatus::RolledBack;
@@ -67,6 +81,7 @@ impl SigmaMigrationManager {
         }
     }
 
+    /// Return migrations still pending application.
     pub fn get_pending_migrations(&self) -> Vec<&Migration> {
         self.migrations
             .iter()
@@ -84,6 +99,7 @@ impl Default for SigmaMigrationManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn test_migration_manager_creation() {
