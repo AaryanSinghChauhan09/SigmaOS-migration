@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-migration
 - **Description:** System migration: import from other distros, data transfer, dual-boot setup
-- **Implementation:** Rust crate — 2 source file(s), ~243 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~266 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Last commit:** chore: add standard SigmaOS files to SigmaOS-migration (2026-12-11)
 - **Working tree:** clean
 
 ## Connection status
