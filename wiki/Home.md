@@ -4,7 +4,7 @@ System migration: import from other distros, data transfer, dual-boot setup
 
 ## Overview
 
-`SigmaOS-migration` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-migration` — System migration: import from other distros, data transfer, dual-boot setup. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
