@@ -7,7 +7,7 @@ description = "System migration: import from other distros, data transfer, dual-
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-migration"]
 depends_on = []
 
 [maturity]
