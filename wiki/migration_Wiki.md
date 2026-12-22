@@ -4,7 +4,7 @@ System migration: import from other distros, data transfer, dual-boot setup
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-migration`
 - **Maturity:** Implemented
 - **Language:** rust
 
