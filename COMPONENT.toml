@@ -4,6 +4,7 @@ tier = 2
 stability = "scaffold"
 language = "rust"
 description = "System migration: import from other distros, data transfer, dual-boot setup"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
